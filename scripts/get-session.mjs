@@ -5,8 +5,8 @@ import { TelegramClient } from 'telegram'
 import { StringSession } from 'telegram/sessions/index.js'
 import * as readline from 'readline'
 
-const API_ID   = 36200589
-const API_HASH = '0b7997b5e036bfaff92805ba4c4272af'
+const API_ID   = parseInt(process.env.TELEGRAM_API_ID || '0')
+const API_HASH = process.env.TELEGRAM_API_HASH || ''
 
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout })
 const ask = (q) => new Promise(res => rl.question(q, res))
